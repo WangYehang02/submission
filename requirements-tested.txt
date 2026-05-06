@@ -1,0 +1,28 @@
+# Paper-tested dependency pins (CUDA 12.1, Python 3.8).
+#
+# PyTorch CUDA wheels: `torch==2.4.1+cu121` often does not install from PyPI alone.
+# Install PyTorch for CUDA 12.1 first using the official command from:
+#   https://pytorch.org/get-started/locally/
+# (choose Linux / Pip / CUDA 12.1 and copy the displayed install line), then install
+# PyTorch Geometric wheels built for your torch+cuda combo per:
+#   https://pytorch-geometric.readthedocs.io/en/latest/notes/installation.html
+# After torch and torch-geometric are satisfied, install the remaining pins below, e.g.:
+#   pip install "numpy==1.24.4" "scipy==1.10.1" "scikit-learn==1.3.2" "pandas==2.0.3" \
+#               "tqdm==4.67.3" "PyYAML==6.0.3" "pygod==1.1.0"
+# or temporarily omit the torch / torch-geometric lines from this file and run
+#   pip install -r requirements-tested.txt
+# once those two are already present in the environment.
+#
+# Interpreter: use Python 3.8 (conda/pyenv). If `pip install -r` rejects `python==3.8`,
+# create the venv with 3.8 first and remove that line before installing.
+
+python==3.8
+torch==2.4.1+cu121
+torch-geometric==2.6.1
+pygod==1.1.0
+numpy==1.24.4
+scipy==1.10.1
+scikit-learn==1.3.2
+pandas==2.0.3
+tqdm==4.67.3
+PyYAML==6.0.3
